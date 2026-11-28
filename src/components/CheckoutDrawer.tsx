@@ -42,7 +42,7 @@ export function CheckoutDrawer({
   if (!open) return null;
 
   const totalAmount = Number(cart.reduce((sum, pack) => sum + pack.price, 0).toFixed(2));
-  const stripeEnabled = Boolean(paymentConfig?.stripeConfigured);
+  const stripeEnabled = false;
   const paypalEnabled = Boolean(paymentConfig?.paypalConfigured);
 
   function formatCardInput(value: string) {
