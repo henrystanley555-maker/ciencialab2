@@ -67,6 +67,7 @@ const PRIMARY_GRADE_SLOTS: CurriculumSlotDef[] = [
 ];
 
 export default function App() {
+    const isAdminRoute = typeof window !== 'undefined' && (window.location.pathname === '/admin' || window.location.search.includes('admin=1'));
   const [materials, setMaterials] = useState<MaterialPublic[]>(PUBLIC_SEED_MATERIALS);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -1220,7 +1221,7 @@ export default function App() {
         />
 
         {/* Creator Admin Workspace, Word Library & Gestión Académica .ZIP */}
-        <CreatorStudio
+        {isAdminRoute && (<CreatorStudio
           authToken={adminToken}
           requestedTab={studioRequest.tab}
           requestedGrade={studioRequest.grade}
@@ -1229,6 +1230,7 @@ export default function App() {
           onAuthTokenChange={setAdminToken}
           onCatalogMutated={fetchCatalog}
         />
+)}                          
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-10">
