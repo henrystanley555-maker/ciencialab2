@@ -391,24 +391,7 @@ export function CheckoutDrawer({
                       <Wallet className="w-4 h-4 text-sky-700" />
                       PayPal
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPaymentMethod('card');
-                        setError(null);
-                        setPendingPaypal(null);
-                      }}
-                      className={`flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                        paymentMethod === 'card'
-                          ? 'bg-white text-slate-900 shadow-sm'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <CreditCard className="w-4 h-4 text-teal-700" />
-                      Tarjeta Crédito / Débito
-                    </button>
-                  </div>
-                </div>
+
 
                 {error && (
                   <div role="alert" className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
