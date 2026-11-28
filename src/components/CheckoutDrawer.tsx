@@ -399,7 +399,7 @@ export function CheckoutDrawer({
                   </div>
                 )}
 
-                {paymentMethod === 'paypal' ? (
+                {true ? (
                   <div className="space-y-4">
                     <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
                       <p className="font-semibold text-slate-800 mb-1">
