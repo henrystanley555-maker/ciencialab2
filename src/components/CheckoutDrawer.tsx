@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, CreditCard, Download, Lock, ShieldCheck, Trash2, Wallet, X } from 'lucide-react';
+import { CheckCircle2, Download, Lock, ShieldCheck, Trash2, Wallet, X } from 'lucide-react';
 import { CATEGORY_LABELS, GRADE_PACK_PRICE_USD, formatUsd } from '../constants.ts';
 import type { GradeLevel, GradePackCartItem, OrderRecord, PaymentGatewayConfig } from '../types.ts';
 
@@ -22,11 +22,7 @@ export function CheckoutDrawer({
 }: CheckoutDrawerProps) {
   const [buyerName, setBuyerName] = useState('');
   const [buyerEmail, setBuyerEmail] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'card' | 'transfer'>('transfer');
-
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardExpiry, setCardExpiry] = useState('');
-  const [cardCvc, setCardCvc] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'transfer'>('transfer');
 
   const [pendingPaypal, setPendingPaypal] = useState<{
     paypalOrderId: string;
