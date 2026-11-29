@@ -483,7 +483,7 @@ export function CheckoutDrawer({
                       </div>
                     )}
                   </div>
-                )) : (
+                ) : (
 <div className="space-y-4 p-4 border rounded-xl bg-blue-50">
 <h3 className="font-bold text-lg">Depósito Directo - Banco Cuscatlán</h3>
 <p>Banco: <b>Banco Cuscatlán</b></p>
