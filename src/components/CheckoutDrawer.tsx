@@ -391,7 +391,20 @@ export function CheckoutDrawer({
                       <Wallet className="w-4 h-4 text-sky-700" />
                       PayPal
                     </button>
-
+<button
+  type="button"
+  onClick={() => {
+    setPaymentMethod('transfer');
+    setError(null);
+  }}
+  className={`flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+    paymentMethod === 'transfer'
+      ? 'bg-white text-slate-900 shadow-sm'
+      : 'text-slate-600 hover:text-slate-900'
+  }`}
+>
+  Depósito Cuscatlán
+</button>
 
                 {error && (
                   <div role="alert" className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
@@ -399,7 +412,7 @@ export function CheckoutDrawer({
                   </div>
                 )}
 
-                {true ? (
+                {paymentMethod === 'paypal' ? (
                   <div className="space-y-4">
                     <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
                       <p className="font-semibold text-slate-800 mb-1">
@@ -470,78 +483,15 @@ export function CheckoutDrawer({
                       </div>
                     )}
                   </div>
-                ) : (
-                  <form onSubmit={handleCardCheckout} className="space-y-3.5">
-                    {stripeEnabled ? (
-                      <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                        <p className="font-semibold text-slate-800 mb-1">Checkout seguro con Stripe activo</p>
-                        <p>
-                          Serás dirigido al formulario encriptado de Stripe para pagar con Visa, Mastercard o American
-                          Express y regresar con tus descargas activas.
-                        </p>
-                      </div>
-                    ) : (
-                      <>
-                        <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                          Pago con tarjeta Visa / Mastercard / Débito (Modo Sandbox de prueba inmediata).
-                        </div>
-                        <div>
-                          <label htmlFor="card-number" className="block text-xs font-medium text-slate-700 mb-1">
-                            Número de tarjeta
-                          </label>
-                          <input
-                            id="card-number"
-                            type="text"
-                            inputMode="numeric"
-                            value={cardNumber}
-                            onChange={(e) => setCardNumber(formatCardInput(e.target.value))}
-                            placeholder="4532 8910 2345 6789"
-                            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-700"
-                          />
-                        </div>
-                        <div className="grid grid-cols-2 gap-3">
-                          <div>
-                            <label htmlFor="card-expiry" className="block text-xs font-medium text-slate-700 mb-1">
-                              Vencimiento
-                            </label>
-                            <input
-                              id="card-expiry"
-                              type="text"
-                              inputMode="numeric"
-                              value={cardExpiry}
-                              onChange={(e) => setCardExpiry(formatExpiryInput(e.target.value))}
-                              placeholder="08/29"
-                              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-700"
-                            />
-                          </div>
-                          <div>
-                            <label htmlFor="card-cvc" className="block text-xs font-medium text-slate-700 mb-1">
-                              CVC
-                            </label>
-                            <input
-                              id="card-cvc"
-                              type="text"
-                              inputMode="numeric"
-                              maxLength={4}
-                              value={cardCvc}
-                              onChange={(e) => setCardCvc(e.target.value.replace(/\D/g, '').slice(0, 4))}
-                              placeholder="123"
-                              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700/20 focus:border-teal-700"
-                            />
-                          </div>
-                        </div>
-                      </>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={processing}
-                      className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
-                    >
-                      <Lock className="w-4 h-4" />
-                      {processing ? 'Procesando pago...' : `Pagar ${formatUsd(totalAmount)} con tarjeta`}
-                    </button>
-                  </form>
+                )) : (
+<div className="space-y-4 p-4 border rounded-xl bg-blue-50">
+<h3 className="font-bold text-lg">Depósito Directo - Banco Cuscatlán</h3>
+<p>Banco: <b>Banco Cuscatlán</b></p>
+<p>Cuenta de Ahorros: <b>401495000344990</b></p>
+<p>Nombre: <b>Henry Stanley Perez Alvarado</b></p>
+<p className="text-sm text-gray-600">1. Haga el depósito a esta cuenta. 2. Guarde el comprobante. 3. Mándelo por WhatsApp.</p>
+<a href="https://wa.me/50375617766?text=Hola%20hice%20un%20deposito%20para%20mi%20pedido%20en%20CienciaLab" target="_blank" className="block text-center bg-green-500 text-white py-3 rounded-xl font-bold">Mandar comprobante por WhatsApp</a>
+</div>
                 )}
 
                 <div className="flex items-center justify-center gap-2 text-xs text-slate-500 pt-2">
