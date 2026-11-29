@@ -120,24 +120,17 @@ export function CheckoutDrawer({
     setError(null);
 
     if (!stripeEnabled) {
-      const digits = cardNumber.replace(/\D/g, '');
       if (digits.length < 13) {
-        setError('Ingresa un número de tarjeta válido (mínimo 13 dígitos para prueba).');
         return;
       }
-      if (!/^\d{2}\/\d{2}$/.test(cardExpiry)) {
-        setError('Ingresa la fecha de vencimiento en formato MM/AA.');
         return;
       }
-      if (cardCvc.replace(/\D/g, '').length < 3) {
-        setError('Ingresa el código de seguridad CVC.');
         return;
       }
     }
 
     setProcessing(true);
     try {
-      const digits = cardNumber.replace(/\D/g, '');
       const cardLast4 = digits.slice(-4) || '4242';
 
       const res = await fetch('/api/checkout/card', {
@@ -152,7 +145,6 @@ export function CheckoutDrawer({
       });
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || 'No se pudo procesar el pago con tarjeta.');
       }
 
       if (data.checkoutUrl) {
@@ -225,7 +217,6 @@ export function CheckoutDrawer({
                     </p>
                     <p className="text-xs font-mono text-slate-600 mt-2">
                       Orden: {completedOrder.orderCode} · Método:{' '}
-                      {completedOrder.paymentMethod === 'paypal' ? 'PayPal' : 'Tarjeta'} (
                       {completedOrder.paymentMode === 'live' ? 'Producción' : 'Sandbox'})
                     </p>
                   </div>
