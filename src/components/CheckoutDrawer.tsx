@@ -22,7 +22,7 @@ export function CheckoutDrawer({
 }: CheckoutDrawerProps) {
   const [buyerName, setBuyerName] = useState('');
   const [buyerEmail, setBuyerEmail] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'card'>('paypal');
+  const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'card' | 'transfer'>('transfer');
 
   const [cardNumber, setCardNumber] = useState('');
   const [cardExpiry, setCardExpiry] = useState('');
