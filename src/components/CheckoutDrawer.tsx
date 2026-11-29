@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Download, Lock, ShieldCheck, Trash2, Wallet, X } from 'lucide-react';
+import { CheckCircle2, Download, ShieldCheck, Trash2, Wallet, X } from 'lucide-react';
 import { CATEGORY_LABELS, GRADE_PACK_PRICE_USD, formatUsd } from '../constants.ts';
 import type { GradeLevel, GradePackCartItem, OrderRecord, PaymentGatewayConfig } from '../types.ts';
 
@@ -38,21 +38,7 @@ export function CheckoutDrawer({
   if (!open) return null;
 
   const totalAmount = Number(cart.reduce((sum, pack) => sum + pack.price, 0).toFixed(2));
-  const stripeEnabled = false;
   const paypalEnabled = Boolean(paymentConfig?.paypalConfigured);
-
-  function formatCardInput(value: string) {
-    const digits = value.replace(/\D/g, '').slice(0, 16);
-    return digits.replace(/(\d{4})(?=\d)/g, '$1 ');
-  }
-
-  function formatExpiryInput(value: string) {
-    const digits = value.replace(/\D/g, '').slice(0, 4);
-    if (digits.length >= 3) {
-      return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-    }
-    return digits;
-  }
 
   async function handlePaypalInitiate(e: FormEvent) {
     e.preventDefault();
@@ -115,60 +101,16 @@ export function CheckoutDrawer({
     }
   }
 
-  async function handleCardCheckout(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-
-    if (!stripeEnabled) {
-      if (digits.length < 13) {
-        return;
-      }
-        return;
-      }
-        return;
-      }
-    }
-
-    setProcessing(true);
-    try {
-      const cardLast4 = digits.slice(-4) || '4242';
-
-      const res = await fetch('/api/checkout/card', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          gradePacks: cart.map((pack) => pack.grade),
-          buyerName,
-          buyerEmail,
-          cardLast4
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) {
-      }
-
-      if (data.checkoutUrl) {
-        window.location.assign(data.checkoutUrl);
-        return;
-      }
-
-      if (data.order) {
-        setCompletedOrder(data.order);
-        onOrderCompleted(data.order);
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error procesando tarjeta.');
-    } finally {
-      setProcessing(false);
-    }
-  }
-
   function resetAndClose() {
     setCompletedOrder(null);
     setPendingPaypal(null);
     setError(null);
     onClose();
   }
+
+  const whatsappMessage = encodeURIComponent(
+    `Hola, realicé la transferencia a Cuenta de Ahorro (Banco Cuscatlan) por ${formatUsd(totalAmount)} USD.${buyerName ? ` Nombre: ${buyerName}.` : ''}${buyerEmail ? ` Correo: ${buyerEmail}.` : ''} Adjunto mi comprobante.`
+  );
 
   return (
     <div
@@ -217,6 +159,7 @@ export function CheckoutDrawer({
                     </p>
                     <p className="text-xs font-mono text-slate-600 mt-2">
                       Orden: {completedOrder.orderCode} · Método:{' '}
+                      {completedOrder.paymentMethod === 'paypal' ? 'PayPal' : 'Cuenta de Ahorro'} (
                       {completedOrder.paymentMode === 'live' ? 'Producción' : 'Sandbox'})
                     </p>
                   </div>
@@ -279,7 +222,6 @@ export function CheckoutDrawer({
             </div>
           ) : (
             <>
-              {/* Itemized Grade Packs */}
               <div className="space-y-4">
                 {cart.map((pack) => (
                   <div
@@ -326,7 +268,6 @@ export function CheckoutDrawer({
                 </div>
               </div>
 
-              {/* Buyer Info + Payment Tabs */}
               <div className="space-y-4 pt-2 border-t border-slate-200">
                 <div className="grid grid-cols-1 gap-3">
                   <div>
@@ -359,9 +300,8 @@ export function CheckoutDrawer({
                   </div>
                 </div>
 
-                {/* Payment Method Selector */}
                 <div>
-                  <span className="block text-xs font-medium text-slate-700 mb-2">Método de pago seguro</span>
+                  <span className="block text-xs font-medium text-slate-700 mb-2">Método de pago</span>
                   <div className="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
                     <button
                       type="button"
@@ -376,22 +316,24 @@ export function CheckoutDrawer({
                       }`}
                     >
                       <Wallet className="w-4 h-4 text-sky-700" />
-                      PayPal
+                      PayPal (USD)
                     </button>
-<button
-  type="button"
-  onClick={() => {
-    setPaymentMethod('transfer');
-    setError(null);
-  }}
-  className={`flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-    paymentMethod === 'transfer'
-      ? 'bg-white text-slate-900 shadow-sm'
-      : 'text-slate-600 hover:text-slate-900'
-  }`}
->
-  Depósito Cuscatlán
-</button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPaymentMethod('transfer');
+                        setError(null);
+                      }}
+                      className={`flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                        paymentMethod === 'transfer'
+                          ? 'bg-white text-slate-900 shadow-sm'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      Cuenta de Ahorro
+                    </button>
+                  </div>
+                </div>
 
                 {error && (
                   <div role="alert" className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800">
@@ -401,17 +343,31 @@ export function CheckoutDrawer({
 
                 {paymentMethod === 'paypal' ? (
                   <div className="space-y-4">
-                    <div className="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                      <p className="font-semibold text-slate-800 mb-1">
+                    <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                      <p className="font-semibold text-slate-900">
                         {paypalEnabled
-                          ? `Pasarela PayPal activa (${paymentConfig?.paypalMode === 'live' ? 'Producción' : 'Sandbox'})`
-                          : 'Pasarela PayPal (Modo Sandbox listo para pruebas)'}
+                          ? `PayPal activo (${paymentConfig?.paypalMode === 'live' ? 'Producción' : 'Sandbox'}) · Moneda: USD`
+                          : 'Pago con PayPal · Moneda: USD'}
                       </p>
-                      <p>
-                        Al completar el pago de {formatUsd(GRADE_PACK_PRICE_USD)} por grado, el servidor verifica la
-                        transacción y habilita tus descargas automáticamente.
-                      </p>
+                      <p>Serás redirigido a PayPal para completar tu pago de forma segura en USD.</p>
+                      <div className="pt-2 border-t border-slate-200 space-y-1">
+                        <p>
+                          Correo PayPal: <strong className="text-slate-900">henrystanley555@gmail.com</strong>
+                        </p>
+                        <p>
+                          Monto total: <strong className="font-mono text-slate-900">{formatUsd(totalAmount)} USD</strong>
+                        </p>
+                      </div>
                     </div>
+
+                    <a
+                      href="https://www.paypal.com/myaccount/summary?intl=0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full text-center py-2.5 px-4 rounded-lg border border-[#0070BA] text-[#003087] hover:bg-sky-50 text-xs font-semibold transition-colors"
+                    >
+                      Ir a PayPal (henrystanley555@gmail.com)
+                    </a>
 
                     {!pendingPaypal ? (
                       <form onSubmit={handlePaypalInitiate}>
@@ -420,7 +376,7 @@ export function CheckoutDrawer({
                           disabled={processing}
                           className="w-full py-3 px-5 rounded-lg bg-[#003087] hover:bg-[#002366] text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60"
                         >
-                          {processing ? 'Conectando con PayPal...' : `Continuar con PayPal (${formatUsd(totalAmount)})`}
+                          {processing ? 'Conectando con PayPal...' : `Continuar con PayPal (${formatUsd(totalAmount)} USD)`}
                         </button>
                       </form>
                     ) : (
@@ -437,7 +393,7 @@ export function CheckoutDrawer({
                               <a
                                 href={pendingPaypal.approvalUrl}
                                 target="_blank"
-                                rel="noreferrer"
+                                rel="noopener noreferrer"
                                 className="w-full text-center py-2.5 px-4 rounded-lg bg-[#0070BA] text-white text-xs font-semibold hover:bg-[#005ea6] transition-colors"
                               >
                                 Abrir autorización PayPal
@@ -455,7 +411,7 @@ export function CheckoutDrawer({
                         ) : (
                           <div className="space-y-2.5">
                             <p className="text-xs text-slate-600">
-                              Orden lista en modo Sandbox. Simula la aprobación para liberar las descargas del grado:
+                              Orden lista en modo Sandbox. Confirma la aprobación para liberar las descargas del grado:
                             </p>
                             <button
                               type="button"
@@ -471,14 +427,47 @@ export function CheckoutDrawer({
                     )}
                   </div>
                 ) : (
-<div className="space-y-4 p-4 border rounded-xl bg-blue-50">
-<h3 className="font-bold text-lg">Depósito Directo - Banco Cuscatlán</h3>
-<p>Banco: <b>Banco Cuscatlán</b></p>
-<p>Cuenta de Ahorros: <b>401495000344990</b></p>
-<p>Nombre: <b>Henry Stanley Perez Alvarado</b></p>
-<p className="text-sm text-gray-600">1. Haga el depósito a esta cuenta. 2. Guarde el comprobante. 3. Mándelo por WhatsApp.</p>
-<a href="https://wa.me/50375617766?text=Hola%20hice%20un%20deposito%20para%20mi%20pedido%20en%20CienciaLab" target="_blank" className="block text-center bg-green-500 text-white py-3 rounded-xl font-bold">Mandar comprobante por WhatsApp</a>
-</div>
+                  <div className="space-y-4 p-4 border border-sky-200 rounded-xl bg-sky-50/60 text-sm text-slate-700">
+                    <div>
+                      <h3 className="font-bold text-base text-slate-900">Transferencia a Cuenta de Ahorro</h3>
+                      <p className="text-xs text-slate-600 mt-1">
+                        Realiza la transferencia a nuestra cuenta de ahorro y envía el comprobante con tu número de pedido para confirmar el despacho.
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-lg bg-white border border-slate-200 space-y-1.5 text-xs">
+                      <p>
+                        Banco: <strong className="text-slate-900">Banco Cuscatlan</strong>
+                      </p>
+                      <p>
+                        Tipo de cuenta: <strong className="text-slate-900">Cuenta de Ahorro</strong>
+                      </p>
+                      <p>
+                        Número de cuenta: <strong className="font-mono text-slate-900">401495000344990</strong>
+                      </p>
+                      <p>
+                        Titular: <strong className="text-slate-900">Henry Stanley Perez Alvarado</strong>
+                      </p>
+                      <p>
+                        Documento/DUI: <strong className="font-mono text-slate-900">04512078-0</strong>
+                      </p>
+                      <p>
+                        Contacto para comprobante: <strong className="text-slate-900">+503 7561-7766 (WhatsApp)</strong>
+                      </p>
+                      <p>
+                        Total a transferir: <strong className="font-mono text-slate-900">{formatUsd(totalAmount)} USD</strong>
+                      </p>
+                    </div>
+
+                    <a
+                      href={`https://wa.me/50375617766?text=${whatsappMessage}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-4 rounded-xl text-sm font-bold transition-colors"
+                    >
+                      Enviar comprobante por WhatsApp (+503 7561-7766)
+                    </a>
+                  </div>
                 )}
 
                 <div className="flex items-center justify-center gap-2 text-xs text-slate-500 pt-2">
