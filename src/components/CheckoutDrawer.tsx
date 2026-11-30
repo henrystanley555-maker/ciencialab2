@@ -449,9 +449,6 @@ export function CheckoutDrawer({
                         Titular: <strong className="text-slate-900">Henry Stanley Perez Alvarado</strong>
                       </p>
                       <p>
-                        Documento/DUI: <strong className="font-mono text-slate-900">04512078-0</strong>
-                      </p>
-                      <p>
                         Contacto para comprobante: <strong className="text-slate-900">+503 7561-7766 (WhatsApp)</strong>
                       </p>
                       <p>
