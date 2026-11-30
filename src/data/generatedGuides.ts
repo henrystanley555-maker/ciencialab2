@@ -11113,5 +11113,101 @@ export const COMPLEMENTARY_PRACTICE_GUIDES: MaterialAdmin[] = [
         ]
       }
     ]
-  }
+  },
+  {
+  "id": "mat-guia-1er-bach-completo-2027",
+  "title": "Guiones de Clases 2027 - 1er Año Bachillerato - Año Completo (96 guiones)",
+  "subtitle": "Unidad 1 a 4 · Guiones de 1 página (Inicio, Desarrollo y Culminación)",
+  "category": "apuntes",
+  "subjectArea": "Ciencia y Tecnología (Educación Media)",
+  "level": "Bachillerato",
+  "grade": "1º Año Bachillerato",
+  "price": 20,
+  "currency": "USD",
+  "format": "DOCX - Año Completo",
+  "pages": 96,
+  "durationOrScope": "Año Completo 2027 · 96 guiones de 1 pág.",
+  "coverImage": "/src/assets/images/cat_apuntes_biotech_1795526713277.jpg",
+  "previewExcerpt": "Guion didáctico completo de 1 página para 1er Año - Inicio, Desarrollo y Culminación para todo el año 2027.",
+  "generalOverviewPoints": [
+    "Inicio: Activación previa y propósito de clase.",
+    "Desarrollo: Síntesis teórica esencial y práctica guiada.",
+    "Culminación: Conclusión integradora y preguntas de comprobación."
+  ],
+  "objectives": [
+    "Cubrir las 4 unidades de 1er Año con 96 guiones listos para imprimir."
+  ],
+  "featured": false,
+  "published": true,
+  "hasCustomFile": true,
+  "isComplementaryGuide": false,
+  "sourceWordId": "word-guiones-1er-2027",
+  "downloadCount": 0,
+  "createdAt": "2026-11-30T15:30:00.000Z",
+  "contentSections": [
+    {
+      "heading": "1. Inicio (Activación y Propósito)",
+      "body": "Activar saberes previos dialogando brevemente con el grupo sobre lo que conocen del tema.",
+      "bullets": ["Tiempo sugerido: 10 min · Organización y revisión de materiales."]
+    },
+    {
+      "heading": "2. Desarrollo (Base Teórica y Orientación)",
+      "body": "Síntesis teórica esencial de la unidad con práctica guiada paso a paso.",
+      "bullets": ["Tiempo sugerido: 25 min · Enfoque central: comprensión conceptual y ejecución guiada."]
+    },
+    {
+      "heading": "3. Culminación (Síntesis y Cierre)",
+      "body": "Las evidencias confirman los principios trabajados en la práctica.",
+      "bullets": ["Cierre (10 min): Preguntas de comprobación y síntesis integradora."]
+    }
+  ]
+},
+{
+  "id": "mat-guia-2do-bach-completo-2027",
+  "title": "Guiones de Clases 2027 - 2do Año Bachillerato - Año Completo (96 guiones)",
+  "subtitle": "Unidad 1 a 4 · Guiones de 1 página (Inicio, Desarrollo y Culminación)",
+  "category": "apuntes",
+  "subjectArea": "Ciencia y Tecnología (Educación Media)",
+  "level": "Bachillerato",
+  "grade": "2º Año Bachillerato",
+  "price": 20,
+  "currency": "USD",
+  "format": "DOCX - Año Completo",
+  "pages": 96,
+  "durationOrScope": "Año Completo 2027 · 96 guiones de 1 pág.",
+  "coverImage": "/src/assets/images/cat_apuntes_biotech_1795526713277.jpg",
+  "previewExcerpt": "Guion didáctico completo de 1 página para 2do Año - Inicio, Desarrollo y Culminación para todo el año 2027.",
+  "generalOverviewPoints": [
+    "Inicio: Activación previa y propósito de clase.",
+    "Desarrollo: Síntesis teórica esencial y práctica guiada.",
+    "Culminación: Conclusión integradora y preguntas de comprobación."
+  ],
+  "objectives": [
+    "Cubrir las 4 unidades de 2do Año con 96 guiones listos para imprimir."
+  ],
+  "featured": false,
+  "published": true,
+  "hasCustomFile": true,
+  "isComplementaryGuide": false,
+  "sourceWordId": "word-guiones-2do-2027",
+  "downloadCount": 0,
+  "createdAt": "2026-11-30T15:30:00.000Z",
+  "contentSections": [
+    {
+      "heading": "1. Inicio (Activación y Propósito)",
+      "body": "Activar saberes previos dialogando brevemente con el grupo sobre lo que conocen del tema.",
+      "bullets": ["Tiempo sugerido: 10 min · Organización y revisión de materiales."]
+    },
+    {
+      "heading": "2. Desarrollo (Base Teórica y Orientación)",
+      "body": "Síntesis teórica esencial de la unidad con práctica guiada paso a paso.",
+      "bullets": ["Tiempo sugerido: 25 min · Enfoque central: comprensión conceptual y ejecución guiada."]
+    },
+    {
+      "heading": "3. Culminación (Síntesis y Cierre)",
+      "body": "Las evidencias confirman los principios trabajados en la práctica.",
+      "bullets": ["Cierre (10 min): Preguntas de comprobación y síntesis integradora."]
+    }
+  ]
+}
 ];
