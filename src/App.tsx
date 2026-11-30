@@ -270,4 +270,3 @@ export const GuionesClasesSection: React.FC<{
   );
 };
 export default GuionesClasesSection;
-export default GuionesClasesSection;
