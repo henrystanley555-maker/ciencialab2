@@ -11141,7 +11141,7 @@ export const COMPLEMENTARY_PRACTICE_GUIDES: MaterialAdmin[] = [
   "published": true,
   "hasCustomFile": true,
   "isComplementaryGuide": false,
-  "sourceWordId": "word-guiones-1er-2027",
+  "sourceWordId":"01_Guiones_Clases_2027_1er_Anio_Anio_Completo",
   "downloadCount": 0,
   "createdAt": "2026-11-30T15:30:00.000Z",
   "contentSections": [
@@ -11189,7 +11189,7 @@ export const COMPLEMENTARY_PRACTICE_GUIDES: MaterialAdmin[] = [
   "published": true,
   "hasCustomFile": true,
   "isComplementaryGuide": false,
-  "sourceWordId": "word-guiones-2do-2027",
+  "sourceWordId": "02_Guiones_Clases_2027_2do_Anio_Anio_Completo",
   "downloadCount": 0,
   "createdAt": "2026-11-30T15:30:00.000Z",
   "contentSections": [
